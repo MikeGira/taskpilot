@@ -14,7 +14,7 @@
 // the live-checkable ones (Terraform provider versions, AWS regions) against public provider
 // sources on a quarterly schedule and opens a tracking issue on drift. Because every use is
 // advisory, staleness can only cause a missed warning, never a wrong rejection.
-export const LAST_VERIFIED = '2026-07-19';
+export const LAST_VERIFIED = '2026-11-28';
 
 // ── Provider / module versions (shared L1 + L2) ─────────────────────────────────────────────
 // Source: registry.terraform.io/v1/providers/hashicorp/<name> and endoflife.date/api/terraform.
@@ -33,8 +33,8 @@ export interface ProviderPin {
 export const PROVIDER_VERSIONS: Record<string, ProviderPin> = {
   terraform: { source: null, recommended: '~> 1.15', latestMajor: 1 },
   aws: { source: 'hashicorp/aws', recommended: '~> 6.0', latestMajor: 6 },
-  azurerm: { source: 'hashicorp/azurerm', recommended: '~> 4.0', latestMajor: 4 },
-  google: { source: 'hashicorp/google', recommended: '~> 7.0', latestMajor: 7 },
+  azurerm: { source: 'hashicorp/azurerm', recommended: '~> 5.0', latestMajor: 5 },
+  google: { source: 'hashicorp/google', recommended: '~> 8.0', latestMajor: 8 },
 };
 
 // ── Cloud regions ───────────────────────────────────────────────────────────────────────────
