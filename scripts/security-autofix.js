@@ -208,7 +208,18 @@ function main() {
   sh('git', ['checkout', '-B', BRANCH]);
   sh('git', ['add', 'package.json', 'package-lock.json']);
   sh('git', ['commit', '-m', 'chore(security): apply verified dependency remediation\n\nOpened automatically by scripts/security-autofix.js. Versions come from the\nGitHub Advisory API, not from a model. The tree was type-checked, tested and\nbuilt before this branch was pushed.']);
-  sh('git', ['push', '--force-with-lease', 'origin', BRANCH]);
+  // checkout runs with persist-credentials: false, so the push supplies the token itself, the
+  // same way checkout does, through env-scoped config rather than the URL or .git/config.
+  const token = process.env.GH_TOKEN;
+  const pushEnv = token
+    ? {
+      ...process.env,
+      GIT_CONFIG_COUNT: '1',
+      GIT_CONFIG_KEY_0: 'http.https://github.com/.extraheader',
+      GIT_CONFIG_VALUE_0: `AUTHORIZATION: basic ${Buffer.from(`x-access-token:${token}`).toString('base64')}`,
+    }
+    : process.env;
+  sh('git', ['push', '--force-with-lease', 'origin', BRANCH], { env: pushEnv });
 
   const body = [
     'Automated dependency remediation for findings reachable from **production** dependencies.',
